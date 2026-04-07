@@ -1,0 +1,34 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: floodguard-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: floodguard-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017
+      - SENTINELHUB_CLIENT_ID=${SENTINELHUB_CLIENT_ID:-}
+      - SENTINELHUB_CLIENT_SECRET=${SENTINELHUB_CLIENT_SECRET:-}
+      - BILSTM_MODEL_PATH=${BILSTM_MODEL_PATH:-}
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    container_name: floodguard-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
