@@ -12,11 +12,9 @@ FloodGuard won **Best Implementation Award** at Hack to Crack 2.0.
 
 Winning photos are stored in `Images/`:
 
-```md
 ![Best UI/UX and Implementation Award](Images/BestUIUX&Implementation.jpeg)
 ![FloodGuard Dashboard](Images/DashBoard.jpeg)
 ![Stage Moment](Images/Stage.jpeg)
-```
 
 > Update these names only if you rename files again.
 
